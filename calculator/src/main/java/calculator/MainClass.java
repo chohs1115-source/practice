@@ -1,10 +1,15 @@
 package calculator;
 
+import org.springframework.context.support.GenericXmlApplicationContext;
+
 public class MainClass {
 
 	public static void main(String[] args) {
 		
-		AddCal addCal = new AddCal();
+		GenericXmlApplicationContext ctx = 
+				new GenericXmlApplicationContext("classpath:appCtx.xml");
+		
+		AddCal addCal = ctx.getBean("cAdd", AddCal.class);
 		addCal.Add(20, 10);
 		
 		SubCal subCal = new SubCal();
@@ -15,6 +20,8 @@ public class MainClass {
 		
 		DivCal divCal = new DivCal();
 		divCal.Div(20, 10);
+		
+		ctx.close();
 
 	}
 
