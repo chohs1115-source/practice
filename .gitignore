@@ -1,0 +1,123 @@
+
+# ==============================
+# Maven Build
+# ==============================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+
+# ==============================
+# Java Compiled Files
+# ==============================
+*.class
+*.jar
+*.war
+*.ear
+
+# ==============================
+# IDE - IntelliJ IDEA
+# ==============================
+.idea/
+*.iml
+out/
+
+# ==============================
+# IDE - Eclipse
+# ==============================
+.classpath
+.project
+.settings/
+.metadata/
+
+# ==============================
+# IDE - VS Code
+# ==============================
+.vscode/
+
+# ==============================
+# OS Files
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Logs
+# ==============================
+*.log
+logs/
+
+# ==============================
+# Temporary Files
+# ==============================
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# ==============================
+# Environment & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Local Configuration
+# ==============================
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# ==============================
+# Eclipse Project Settings
+# ==============================
+
+# .project, .classpath, .settings는 GitHub에 포함
+# 다른 PC에서 Eclipse 프로젝트로 Import하기 위해 유지
+
+# ==============================
+# Compiled files
+# ==============================
+
+*.class
+/bin/
+/build/
+
+# ==============================
+# Eclipse temporary files
+# ==============================
+
+.metadata/
+.recommenders/
+*.tmp
+*.bak
+*.swp
+*~
+
+# ==============================
+# OS generated files
+# ==============================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Logs
+# ==============================
+
+*.log
+
+# Eclipse Workspace
+.metadata/
+Servers/
+server/
+tmp/
+
+# Tomcat
+work/
+temp/
+logs/
