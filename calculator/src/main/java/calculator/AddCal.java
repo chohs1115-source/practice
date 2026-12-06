@@ -1,8 +1,10 @@
 package calculator;
 
-public class AddCal {
+public class AddCal implements ICalculator {
 
-	public void Add(int n1, int n2) {
-		System.out.println(n1 + n2);
+	@Override
+	public int doOperation(int n1, int n2) {
+		return n1 + n2;
 	}
+	
 }

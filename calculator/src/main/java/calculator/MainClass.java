@@ -9,17 +9,15 @@ public class MainClass {
 		GenericXmlApplicationContext ctx = 
 				new GenericXmlApplicationContext("classpath:appCtx.xml");
 		
-		AddCal addCal = ctx.getBean("cAdd", AddCal.class);
-		addCal.Add(20, 10);
+		ICalculator add = ctx.getBean("cAdd", ICalculator.class);
+		ICalculator sub = ctx.getBean("cSub", ICalculator.class);
+		ICalculator mul = ctx.getBean("cMul", ICalculator.class);
+		ICalculator div = ctx.getBean("cDiv", ICalculator.class);
 		
-		SubCal subCal = ctx.getBean("cSub", SubCal.class);
-		subCal.Sub(20, 10);
-		
-		MulCal mulCal = ctx.getBean("cMul", MulCal.class);
-		mulCal.Mul(20, 10);
-		
-		DivCal divCal = ctx.getBean("cDiv", DivCal.class);
-		divCal.Div(20, 10);
+		System.out.println("덧셈: " + add.doOperation(20, 10));
+		System.out.println("뺄셈: " + sub.doOperation(20, 10));
+		System.out.println("곱셈: " + mul.doOperation(20, 10));
+		System.out.println("나눗셈: " + div.doOperation(20, 10));
 		
 		ctx.close();
 
