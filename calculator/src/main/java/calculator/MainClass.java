@@ -12,13 +12,13 @@ public class MainClass {
 		AddCal addCal = ctx.getBean("cAdd", AddCal.class);
 		addCal.Add(20, 10);
 		
-		SubCal subCal = new SubCal();
+		SubCal subCal = ctx.getBean("cSub", SubCal.class);
 		subCal.Sub(20, 10);
 		
-		MulCal mulCal = new MulCal();
+		MulCal mulCal = ctx.getBean("cMul", MulCal.class);
 		mulCal.Mul(20, 10);
 		
-		DivCal divCal = new DivCal();
+		DivCal divCal = ctx.getBean("cDiv", DivCal.class);
 		divCal.Div(20, 10);
 		
 		ctx.close();
