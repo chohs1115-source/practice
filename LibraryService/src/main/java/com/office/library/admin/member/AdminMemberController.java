@@ -3,6 +3,7 @@ package com.office.library.admin.member;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
@@ -27,4 +28,21 @@ public class AdminMemberController {
 		return nextPage;
 		
 	}
+	
+	@PostMapping("/createAccountConfirm")
+	public String createAccountConfirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("createAccountConfirm()"));
+		
+		String nextPage = "admin/member/create_account_ok";
+		
+		int result = adminMemberService.createAccountConfirm(adminMemberDto);
+		if (result <= AdminMemberService.ADMIN_ACCOUNT_ALREADY_EXIST)
+			nextPage = "admin/member/create_account_ng";
+		
+		return nextPage;
+		
+	}
+	
+	
+	
 }
