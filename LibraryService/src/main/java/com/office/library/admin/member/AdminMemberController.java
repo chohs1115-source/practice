@@ -1,5 +1,7 @@
 package com.office.library.admin.member;
 
+import javax.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -43,6 +45,31 @@ public class AdminMemberController {
 		
 	}
 	
+	@GetMapping("/loginForm")
+	public String loginForm() {
+		System.out.println(CLASS_NAME.concat("loginForm()"));
+		
+		String nextPage = "admin/member/login_form";
+		
+		return nextPage;
+	}
 	
-	
+	@PostMapping("/loginConfirm")
+	public String loginConfirm(AdminMemberDto adminMemberDto, HttpSession session) {
+		System.out.println(CLASS_NAME.concat("loginConfirm()"));
+		
+		String nextPage = "admin/member/login_ok";
+		
+		String a_m_id = adminMemberService.loginConfirm(adminMemberDto);
+		
+		if (a_m_id == null) {
+			nextPage = "admin/member/login_ng";
+			
+		} else {
+			session.setAttribute("signInedAdminMemberID", a_m_id);
+			session.setMaxInactiveInterval(60 * 30);
+			
+		}
+		return nextPage;
+	}
 }
