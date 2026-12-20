@@ -72,4 +72,18 @@ public class AdminMemberController {
 		}
 		return nextPage;
 	}
+	
+	@GetMapping("/logoutConfirm")
+	public String logoutConfirm(HttpSession session) {
+		System.out.println(CLASS_NAME.concat("logoutConfirm()"));
+		
+		String nextPage = "redirect:/admin";
+		
+		session.invalidate();
+		
+		return nextPage;
+		
+	}
+	
+	
 }
