@@ -1,5 +1,7 @@
 package com.office.library.admin.member;
 
+import java.util.List;
+
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 @RequestMapping("/admin/member")
@@ -84,6 +87,32 @@ public class AdminMemberController {
 		return nextPage;
 		
 	}
+	
+	@GetMapping("/listupAdmin")
+	public ModelAndView listupAdmin(HttpSession session) {
+		System.out.println(CLASS_NAME.concat("listupAdmin()"));
+		
+		String nextPage = "admin/member/listup_admins";
+		
+		ModelAndView modelAndView = new ModelAndView();
+		
+		Object obj = session.getAttribute("signInedAdminMemberID");
+		if (obj == null) {
+			modelAndView.setViewName("redirect:/admin/member/loginForm");
+			return modelAndView;
+			
+		} 
+		
+		List<AdminMemberDto> adminMemberDtos = adminMemberService.listupAdmin();
+		
+		modelAndView.setViewName(nextPage);
+		modelAndView.addObject("adminMemberDtos", adminMemberDtos);
+		
+		return modelAndView;
+		
+	}
+	
+	
 	
 	
 }
