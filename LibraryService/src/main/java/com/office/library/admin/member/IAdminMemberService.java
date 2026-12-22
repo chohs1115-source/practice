@@ -12,4 +12,6 @@ public interface IAdminMemberService {
 	
 	public void setAdminApproval(int a_m_no);
 	
+	public AdminMemberDto modifyAccountForm(String a_m_id);
+	
 }

@@ -100,4 +100,15 @@ public class AdminMemberService implements IAdminMemberService {
 	}
 	
 	
+	public AdminMemberDto modifyAccountForm(String a_m_id) {
+		System.out.println(CLASS_NAME.concat("modifyAccountForm()"));
+		
+		AdminMemberDto selectedAdminMemberDto =
+				adminMemberDao.selectAdminMemberByAMId(a_m_id);
+		
+		return selectedAdminMemberDto;
+		
+	}
+	
+	
 }

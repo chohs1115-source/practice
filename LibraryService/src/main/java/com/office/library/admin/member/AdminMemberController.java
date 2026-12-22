@@ -6,6 +6,7 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -128,6 +129,25 @@ public class AdminMemberController {
 		}
 		
 		adminMemberService.setAdminApproval(a_m_no);
+		
+		return nextPage;
+		
+	}
+	
+	@GetMapping("/modifyAccountForm")
+	public String modifyAccountForm(HttpSession session, Model model) {
+		System.out.println(CLASS_NAME.concat("modifyAccountForm()"));
+		
+		String nextPage = "admin/member/modify_account_form";
+		
+		Object object = session.getAttribute("signInedAdminMemberID");
+		if (object == null)
+			return "redirect:/admin/member/loginForm";
+		
+		AdminMemberDto signInedAdminMemberDto =
+				adminMemberService.modifyAccountForm(String.valueOf(object));
+		
+		model.addAttribute("signInedAdminMemberDto", signInedAdminMemberDto);
 		
 		return nextPage;
 		
