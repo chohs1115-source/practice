@@ -9,6 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 @Controller
@@ -113,6 +114,24 @@ public class AdminMemberController {
 	}
 	
 	
+	@GetMapping("/setAdminApproval")
+	public String setAdminApproval(@RequestParam("a_m_no") int a_m_no, 
+			HttpSession session) {
+		System.out.println(CLASS_NAME.concat("setAdminApproval()"));
+		
+		String nextPage = "redirect:/admin/member/listupAdmin";
+		
+		Object obj = session.getAttribute("signInedAdminMemberID");
+		if (obj == null) {
+			nextPage = "redirect:/admin/member/loginForm";
+			return nextPage;
+		}
+		
+		adminMemberService.setAdminApproval(a_m_no);
+		
+		return nextPage;
+		
+	}
 	
 	
 }

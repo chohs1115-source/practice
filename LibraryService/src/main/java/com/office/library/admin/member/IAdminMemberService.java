@@ -10,4 +10,6 @@ public interface IAdminMemberService {
 	
 	public List<AdminMemberDto> listupAdmin();
 	
+	public void setAdminApproval(int a_m_no);
+	
 }
