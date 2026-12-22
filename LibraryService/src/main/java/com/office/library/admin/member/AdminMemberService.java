@@ -110,5 +110,15 @@ public class AdminMemberService implements IAdminMemberService {
 		
 	}
 	
+	public int modifyAccountConfirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("modifyAccountConfirm()"));
+		
+		String encodedPassword =  passwordEncoder.encode(adminMemberDto.getA_m_pw());
+		adminMemberDto.setA_m_pw(encodedPassword);
+		
+		return adminMemberDao.updateMemberByAMNo(adminMemberDto);
+		
+	}
+	
 	
 }

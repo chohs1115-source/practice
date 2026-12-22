@@ -14,4 +14,7 @@ public interface IAdminMemberService {
 	
 	public AdminMemberDto modifyAccountForm(String a_m_id);
 	
+	public int modifyAccountConfirm(AdminMemberDto adminMemberDto);
+
+	
 }
