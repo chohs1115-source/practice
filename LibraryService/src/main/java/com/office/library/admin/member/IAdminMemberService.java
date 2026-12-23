@@ -16,5 +16,6 @@ public interface IAdminMemberService {
 	
 	public int modifyAccountConfirm(AdminMemberDto adminMemberDto);
 
-	
+	public int findPasswordConfirm(AdminMemberDto adminMemberDto);
+
 }
