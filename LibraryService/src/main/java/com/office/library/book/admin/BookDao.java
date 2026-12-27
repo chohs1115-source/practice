@@ -3,7 +3,9 @@ package com.office.library.book.admin;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import com.office.library.book.BookDto;
@@ -84,6 +86,28 @@ final private String CLASS_NAME = "[BookDao] ";
 		}
 		
 		return result;
+		
+	}
+	
+	public List<BookDto> selectBooksByBName(String b_name) {
+		System.out.println(CLASS_NAME.concat("selectBooksByBName()"));
+		
+		String sql =  "select * from tbl_book "
+					+ "where b_name like ? "
+					+ "order by b_no DESC";
+		
+		List<BookDto> bookDtos = new ArrayList<BookDto>();
+		try {
+			
+			RowMapper<BookDto> rowMapper = BeanPropertyRowMapper.newInstance(BookDto.class);
+			bookDtos = jdbcTemplate.query(sql, rowMapper, "%" + b_name + "%");
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}
+		
+		return bookDtos.size() > 0 ? bookDtos : null;
 		
 	}
 	
