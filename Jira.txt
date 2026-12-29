@@ -1,0 +1,293 @@
+Jira
+사이트(Site) : 회사 전체를 담는 최상위 공간
+스페이스(Space) : 회사가 만드는 개별 서비스·제품 또는 독립적으로 일하는 팀 단위
+업무(이슈) : 실제 할 일
+1 에픽(Epic) : 특정 스페이스 안에서 구현할 큰 기능 모듈이나 프로젝트 단계
+                   릴리즈 단위(언제, 어떤 버전을 사용자에게 오픈할지 정하는 배포 기준)
+2 스토리/작업 : 실행 단위
+3. 버그 : 전체 개발 프로세스에서 발생하는 모든 버그 관리
+4. 하위 작업 : 세부 할 일
+
+워크플로 : 할 일(To Do) -> 진행 중(In Progress) -> 검토 중(Test) -> 완료(Done)
+
+jira 첫 시작
+스페이스 생성 - 만들기 버튼
+-> 템플릿 선택 - 스크럼 / 칸반 / 버그 추적
+     스크럼 : 백로그에서 스프린트 단위로 끊어 목표를 달성
+                 스프린트(이번 1-2주동안 어디까지 개발할 것인가 정하는 시간 기준) 
+                 백로그 - 특정 스프린트 동안 해결해야하는 일련의 활동 or 작업 모음
+     칸반 : 스프린트 없이 업무흐름 실시간 관리
+     버그 추적 : 목록 중심으로 이유와 결함 관리
+-> 업무 항목 등록 - 제목(요약), 담당자, 우선순위, 라벨, 마감/연결
+     내비의 +만들기 /  C 키 입력
+-> 팀 초대 및 공유
+
+실무
+1 보기 전환 
+   보드 : 일일 흐름 / 목록 : 일괄 확인 / 타임라인 : 일정과 의존성 관리 / 캘린더 : 월·분기 일정
+2 대시보드, 필터
+   나에게 할당 / 완료율 차트 / 담당자별 통계 가젯 -> 프로젝트 필터에 연결
+3 협업, 자동화 연동
+   코멘트 소통 / 문서·디자인 링크 연결 / Slack·Teams 알림 / 노코드 자동화나 AI 작업 분할·검색 기능
+4 티켓의 수정 버전 확인(언제까지 코드 리뷰와 브랜치 병합을 마쳐야 하는지 실제 배포 마감일을 파악)
+
+
+지라 티켓
+
+ROVO : AI
+rovo search - jira, confluence, 구글 드라이브, 슬랙 한번에 검색
+rovo chat - 자연어로 질문하면 해결됨
+rovo agent - 비서, jql 도와줌, 티켓과 코멘트 요약
+
+
+jira - 오늘 뭐 해야해?
+jql 공부 필요
+trello - 칸반 형식
+
+confluence - 노션 같은 개념, 그거 왜 해야돼?
+기획 문서 작성 -> jira 티켓 생성 -> 현황 관리 -> 회고, 요구사항 정리
+
+
+Issue Fields
+제목과 설명 문구
+component, label
+링크 기능, epic과의 종속 관계
+
+이슈 - status와 tracsition
+전환으로 설정 관리
+이슈 - 필터로 검색
+
+
+이슈 세부사항
+- 댓글 : 맨션(@이름) 통한 소통 -> 알림 서비스
+- 기록 : 이슈의 히스토리
+- 와처(눈동자) : 해당 이슈에 대해 와처로 지정된 계정은 전반적인 변경 사항 있어지면 메일 알림됨
+
+기본 검색
+- 원하는 검색 조건을 체크박스 형태로 선택해서 검색
+
+고급 검색
+- jql 형태로 이슈 검색(직접 DB에 접근해서 작업 수행하는 것 아님) -> where절과 같은 것
+필드 - 시스템에 담겨있는 서로 다른 유형의 정보
+오퍼레이터 - field와 이어지는 value 간의 관계 연산자
+value - 실제 찾으려는 쿼리의 해당 데이터
+
+<지피티와 함께>
+- 비공개(Private): 나와 초대한 팀원만 접근 가능
+- 공개(Open): 조직 내 다른 사용자들도 접근할 수 있음
+
+보드의 + 버튼으로 업무 항목을 생성하고, 컬럼을 추가해서 상태를 관리하는 방식
+
+요약  	프로젝트 현황	       전체적인 진행 상황 확인
+타임라인	일정 및 기능 계획	Epic별 일정 관리
+보드	        작업 상태 관리		개발 진행 상황 관리
+백로그	작업 대기 목록		작업 등록 및 우선순위 설정
+캘린더	날짜별 작업 확인		마감일과 일정 확인
+
+- Backlog: 앞으로 해야 할 일들을 관리하는 곳
+- Board: 현재 진행하는 작업들의 상태를 관리하는 곳
+- Timeline: 큰 기능과 일정을 관리하는 곳
+- Calendar: 날짜를 기준으로 작업을 확인하는 곳
+
+
+Kanban은 작업을 정해진 기간으로 묶지 않고, 완료되는 대로 다음 작업을 가져오는 방식
+
+Backlog 메뉴로 들어가면 작업 목록을 관리할 수 있어.
+
+여기서 할 일은 다음과 같아.
+1. Create work item으로 작업 생성
+2. 작업 유형 선택
+3. 제목과 설명 작성
+4. 우선순위 지정
+5. 담당자 지정
+6. 작업 목록의 순서 조정
+
+Backlog에서 위쪽에 있는 작업일수록 먼저 진행할 작업으로 관리
+
+ 네가 추가한 Backlog에서는 일반적인 작업 대기 목록과 Board에 표시되는 작업을 구분해서 관리할 수 있어.
+- Backlog: 아직 진행하지 않을 작업
+- Board: 실제로 진행할 작업
+따라서 개발할 작업을 Backlog에서 Board 영역으로 이동
+
+상태	의미	실제 개발
+To Do	진행 예정	개발 대기
+In Progress	진행 중	코드 작성
+Testing	테스트	기능 검증
+Done	완료	최종 확인
+
+주기	수행 작업
+매일	Board에서 진행 상황 확인
+작업 시작	Backlog에서 Board로 이동
+작업 완료	테스트 후 Done 처리
+매주	Backlog 우선순위 재정리
+매주	병목 및 작업 지연 확인
+Kanban은 Sprint를 만들지 않는다는 점을 기억해.
+
+
+
+Scrum은 Kanban과 달리 Sprint라는 기간 단위로 작업을 묶어서 관리해.
+예를 들어 2주 동안 카메라 영상 수집 기능을 개발하는 Sprint를 운영
+
+1. 공간 이름 옆 ··· 클릭
+2. Space settings(공간 설정) 선택
+3. Features(기능) 선택
+4. Sprints 항목 활성화
+
+Sprint 기능을 활성화하면 Backlog 화면에서 Create sprint 버튼을 사용할 수 있어.
+
+다음과 같이 진행해.
+1. Backlog 진입
+2. Create sprint 클릭
+3. 새로운 Sprint 영역 생성 확인
+4. Sprint 이름과 목표 설정
+5. 진행할 작업을 Sprint로 이동
+
+Backlog에서 작업을 Sprint 영역으로 드래그하면 돼.
+여기서 SP(Story Point)는 작업의 상대적인 난이도와 규모를 추정하는 값이야.
+예를 들어 5 SP 작업은 2 SP 작업보다 상대적으로 더 많은 노력이 필요하다고 판단
+
+작업 배치가 끝나면 Start sprint를 클릭해.
+
+이때 설정할 내용은 다음과 같아.
+항목	입력 예시
+Sprint name	Sprint 1
+Duration	2 weeks
+Start date	시작일
+End date	종료일
+Sprint Goal	카메라 영상 수집 기능 완성
+Sprint Goal은 특히 중요해.
+
+단순히 작업 목록을 나열하는 것이 아니라, 이번 Sprint가 끝났을 때 어떤 결과물을 만들어야 하는지 작성
+
+Sprint를 시작하면 Board가 해당 Sprint의 작업을 보여줘.
+
+예를 들어:
+작업	담당자	상태
+OpenCV 카메라 연결	A	Done
+VideoCapture 구현	B	In Progress
+카메라 예외 처리	A	To Do
+프레임 수집 테스트	B	To Do
+이 화면에서 Kanban과 마찬가지로 카드를 이동시키면서 개발을 진행하면 돼.
+
+차이점은 지금 표시되는 작업들이 현재 Sprint에 포함된 작업
+
+Sprint 기간이 끝나면 Complete Sprint로 종료해.
+
+이때 미완료 작업이 있다면:
+- 다음 Sprint로 이동
+- Backlog로 이동
+중 하나를 선택할 수 있어.
+
+이후 Sprint 결과를 검토하고 다음 Sprint를 계획하면 돼. 
+Atlassian Support+1
+
+Scrum 운영 일정 예시
+시점	활동
+Sprint 시작 전	Sprint Planning
+매일	Daily Scrum
+Sprint 종료 시	Sprint Review
+Sprint 종료 후	Sprint Retrospective
+다음 Sprint 시작 전	다음 작업 계획
+
+항목	사용 목적
+Epic	큰 기능 영역 구분
+Task	개발해야 하는 구체적인 작업
+Bug	오류 수정
+Sub-task	큰 작업을 세부 작업으로 분리
+Label	Python, OpenCV, YOLO 등 키워드 분류
+Priority	개발 우선순위 지정
+Assignee	담당자 지정
+
+Backlog는 당장 진행하지 않을 작업을 별도로 보관하고 관리하기 위해 사용
+개발할 작업과 미래에 할 작업이 섞여서 관리하기 어려워
+
+Backlog	To Do
+의미	아직 진행 대상으로 선정하지 않은 작업	진행할 대상으로 선정한 작업
+우선순위	추후 조정 가능	상대적으로 높음
+개발 준비	아직 미정일 수 있음	개발할 준비가 된 상태
+Board 표시	보통 별도 영역	Board에 표시
+
+모든 Kanban 팀이 반드시 Backlog를 별도로 사용해야 하는 것은 아니야
+
+Jira 작업 번호를 GitHub의 Branch, Commit, Pull Request에 포함하면 서로 연결
+
+Jira Cloud에서는 GitHub for Atlassian 앱을 사용해.
+
+연동 순서
+1. Jira 상단 앱(Apps) 선택
+2. 더 많은 앱 탐색(Explore more apps) 선택
+3. GitHub for Atlassian 검색
+4. 앱 설치(Get app)
+5. GitHub 계정 로그인 - github cloud
+6. 연결할 GitHub Organization 선택
+7. 연결할 Repository 접근 권한 설정
+
+연동 후 기대할 수 있는 정보
+Branch 연결 정보
+Commit 내역
+Pull Request 상태
+Build 및 Deployment 정보 (설정 시)
+GitHub에서 Pull Request를 Merge했다고 Jira 작업이 무조건 자동으로 Done이 되는 것은 아니라는 거
+
+Jira 공간에서 GitHub 연동 정보 확인하기
+네가 사용하는 Jira Cloud 화면 기준으로 두 곳에서 확인할 수 있어.
+① 작업 상세 화면에서 확인
+1. test 공간으로 이동
+2. 보드 또는 백로그 선택
+3. 작업 카드 하나 클릭
+4. 상세 정보에서 Development(개발) 항목 확인
+support.atlassian.com
+
+
+정상적으로 연결되면 다음 항목이 표시돼.
+항목	확인할 정보
+Branches	GitHub Branch
+Commits	코드 변경 기록
+Pull Requests	코드 병합 요청
+Builds	CI/CD 빌드 결과
+개발 내역을 클릭하면 해당 GitHub 페이지로 이동할 수도 있어. 
+Atlassian Support+1
+
+② 공간의 Development 페이지에서 확인
+공간 메뉴에 Development가 활성화되어 있다면 해당 페이지에서도 Repository와 Pull Request 등의 정보를 확인할 수 있어.
+
+다만 아직 개발 정보를 전송하지 않았다면 빈 화면일 수 있어. 
+Atlassian Support+1
+
+2. 실제 GitHub Repository 연결하기
+이제 가장 중요한 실습이야.
+
+먼저 Jira에서 작업 하나를 만들어 보자.
+
+예를 들어:
+JIRA WORK ITEM
+
+TEST-1 · OpenCV 카메라 연결 기능 구현
+To Do
+TEST-1은 설명을 위한 예시야. 실제 네 공간의 작업 번호를 사용해야 해.
+
+작업 번호를 확인한 다음 GitHub 프로젝트를 로컬에 내려받고 다음 명령어를 실행해.
+# Jira 작업 번호를 포함한 Branch 생성
+git checkout -b TEST-1-opencv-camera
+
+# 코드 수정 후 Commit
+git add .
+git commit -m "TEST-1 OpenCV camera connection"
+
+# GitHub에 Push
+git push origin TEST-1-opencv-camera
+
+
+이렇게 하면 Jira가 TEST-1이라는 작업 번호를 인식해서 개발 정보를 연결해 줘.
+
+이후 Pull Request 제목에도 TEST-1을 포함하면 돼.
+
+주의: 위 명령어의 TEST-1은 실제 Jira 작업 번호로 교체해야 해. 대문자로 정확히 작성하는 것을 추천해. Push 이후 동기화에 몇 분 정도 걸릴 수 있어. 
+Atlassian Support+1
+
+3. Development 메뉴가 보이지 않는다면?
+네가 사용하는 Team-managed 공간에서는 다음을 확인해 봐.
+1. 공간 이름 옆 ··· 클릭
+2. Space settings 진입
+3. Features 선택
+4. Development 또는 Code 기능이 활성화되어 있는지 확인
